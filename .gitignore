@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dashboard/build/
+logs/
+*.json
+!package.json
+!policies/*.yaml
+.venv/
+venv/

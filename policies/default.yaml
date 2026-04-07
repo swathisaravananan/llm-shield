@@ -1,0 +1,30 @@
+# LLM Shield — Default Guardrail Policy
+# SOC teams can customize these rules to match their organization's security posture.
+
+guardrails:
+  prompt_injection:
+    enabled: true
+    # Block requests that score HIGH or CRITICAL for injection
+    block_on_high: true
+
+  pii_detector:
+    enabled: true
+    # Block output containing API keys / secrets
+    block_secrets: true
+    # Warn (but don't block) on PII like emails, phone numbers
+    block_pii: false
+
+  system_prompt_protection:
+    enabled: true
+
+  output_sanitizer:
+    enabled: true
+    # Block output containing CRITICAL severity injection patterns (XSS, SQLi, RCE)
+    block_critical: true
+
+  rate_limiter:
+    enabled: true
+    # Requests per minute per session
+    rpm: 60
+    # Estimated tokens per minute per session
+    tpm: 100000
